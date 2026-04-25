@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Our FastAPI application service
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app  # This syncs your local code with the container for live updates
+
+  # The PostgreSQL database service
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432" # Optional: Expose port for local DB tools
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password123
+      - POSTGRES_DB=uber_lite_db
+
+  # The Redis in-memory cache service
+  redis:
+    image: redis:7-alpine
+
+# Defines a "named volume" to persist our database data
+volumes:
+  postgres_data:
